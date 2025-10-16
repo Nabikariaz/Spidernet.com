@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spidernet — Contact</title>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+
+  <!-- Theme bundles -->
+  <link rel="stylesheet" href="css/vendor.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Spidernet Logo.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Spidernet Logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <style>
+    :root{
+      --brand-1:#000040; --brand-2:#1a1a66;
+      --grad:linear-gradient(90deg,#000040,#1a1a66);
+      --bg:#090a0a; --panel:#0f1012; --text:#cfd2d9; --muted:#9aa0aa; --line:#1b1e22;
+      --gutter: clamp(14px, 3vw, 40px);
+      --maxw: 1200px;
+    }
+    *,*::before,*::after{ box-sizing:border-box }
+    html,body{ background:var(--bg); color:var(--text); margin:0; overflow-x:hidden; }
+
+    /* ===== Preloader ===== */
+    #preloader{ position:fixed; inset:0; background:var(--bg); display:grid; place-items:center; z-index:9999; transition:opacity .35s ease; }
+    body.loaded #preloader{ opacity:0; pointer-events:none; }
+    .prelogo{ display:grid; justify-items:center; gap:10px; }
+    .prelogo__img{ width:120px; height:auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)); }
+    .prelogo__dots{ display:flex; gap:8px; }
+    .prelogo__dots span{ width:8px; height:8px; border-radius:999px; background:#fff; opacity:.35; animation: blink 1.2s infinite ease-in-out; }
+    .prelogo__dots span:nth-child(2){ animation-delay:.15s; }
+    .prelogo__dots span:nth-child(3){ animation-delay:.30s; }
+    @keyframes blink{ 0%,80%,100%{opacity:.25;transform:translateY(0)} 40%{opacity:1;transform:translateY(-2px)} }
+
+    /* ===== Navbar (match index spacing & centering) ===== */
+    .nav2{
+      --h:64px;
+      position:sticky; top:0; z-index:30;
+      background:rgba(9,10,10,.92);
+      backdrop-filter:saturate(140%) blur(6px);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav2-wrap{
+      width:100%;
+      max-width:1200px;        /* same container width as index */
+      margin:0 auto;           /* center container */
+      min-height:var(--h);
+      padding:10px var(--gutter);
+      display:grid;
+      grid-template-columns:auto 1fr;   /* logo + links */
+      align-items:center;               /* vertical center */
+      gap:16px;
+    }
+    /* vertical alignment/clean sizing for logo */
+    .nav2-logo,.nav2-logo a{ display:flex; align-items:center; height:var(--h); line-height:0; margin:0; padding:0 }
+    .nav2-logo img{ height:28px; width:auto; display:block; margin:0; vertical-align:middle; }
+    .logo img{ position:static !important; top:auto !important; transform:none !important; }
+
+    .nav2-links{
+      position:relative;
+      display:flex;
+      gap:6px;
+      justify-content:center;
+      margin:0 auto;           /* center link group like index */
+    }
+    .nav2-link{
+      display:flex; gap:10px; align-items:center; padding:8px 12px; border-radius:10px;
+      color:#cbd5e1; text-decoration:none; font-weight:700; font-size:14px
+    }
+    .nav2-link:hover,.nav2-link.is-active{ color:#fff }
+    .nav2-underline{
+      position:absolute; left:0; bottom:-6px; height:3px; width:0; background:var(--grad);
+      border-radius:999px; box-shadow:0 6px 18px rgba(0,32,255,.25);
+      transition:transform .35s cubic-bezier(.22,.8,.2,1), width .35s ease
+    }
+
+    /* ===== Title ===== */
+    .hero{ width:100%; max-width:var(--maxw); padding:0 var(--gutter); margin:18px auto 8px; text-align:center }
+    .hero h1{ margin:0; font-size:clamp(26px,3.2vw,34px); color:#fff }
+    .hero p{ margin:6px 0 0; color:var(--muted) }
+
+    /* ===== Contact row ===== */
+    .contact-row{
+      width:100%; max-width:var(--maxw);
+      padding:0 var(--gutter);
+      margin:10px auto 28px;
+      display:grid; grid-template-columns:1.05fr .95fr;
+      gap: clamp(14px, 2.2vw, 26px);
+      align-items:stretch;
+    }
+    @media (max-width: 980px){ .contact-row{ grid-template-columns:1fr } }
+
+    .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); display:flex; flex-direction:column; overflow:hidden }
+    .card-head{ padding:10px 12px; border-bottom:1px solid var(--line); display:flex; gap:10px; align-items:center }
+    .card-head h3{ margin:0; color:#fff; letter-spacing:.04em; font-size:16px; font-weight:800 }
+    .card-body{ padding:12px }
+
+    /* ===== Form ===== */
+    .form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px }
+    .form-grid .full{ grid-column:1 / -1 }
+    @media (max-width:640px){ .form-grid{ grid-template-columns:1fr } }
+    label{ display:block; margin:2px 0 4px; font-weight:800; color:#fff; font-size:12px }
+    input,textarea{
+      width:100%; background:#101216; color:#ffffff !important; caret-color:#ffffff;
+      border:1px solid #1b1e22; border-radius:10px; padding:10px 12px; font-weight:600; outline:none
+    }
+    input::placeholder, textarea::placeholder{ color:#9aa0aa }
+    input:focus, textarea:focus{
+      border-color:transparent;
+      box-shadow:0 0 0 3px rgba(0,64,255,.25), 0 0 0 1px #0f1012 inset;
+    }
+    textarea{ min-height:130px; resize:vertical }
+    .btn{ appearance:none; border:0; border-radius:10px; padding:10px 14px; font-weight:800; color:#fff; background:var(--grad); cursor:pointer; transition:filter .2s, transform .06s }
+    .btn:hover{ filter:brightness(1.08) } .btn:active{ transform:translateY(1px) }
+
+    /* ===== Map ===== */
+    .map-embed{ position:relative; flex:1 1 auto; min-height: clamp(360px, 46vh, 560px); overflow:hidden }
+    .map-embed iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; filter:saturate(1.03) contrast(1.03) }
+
+    /* ===== Footer ===== */
+    .s-footer{ width:100%; padding:0 var(--gutter) 18px }
+    .s-footer__main{
+      max-width:var(--maxw);
+      margin:20px auto 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:18px;
+      display:grid; grid-template-columns: 1fr 1fr 1fr; gap:24px; align-items:start;
+    }
+    @media (max-width:900px){ .s-footer__main{ grid-template-columns:1fr; gap:16px } }
+    .s-footer__main-start{ grid-column: 1 / -1; display:flex; align-items:center; gap:16px; }
+    .s-footer__logo img{ height:22px; display:block }
+    .s-footer__social{ display:flex; gap:12px; align-items:center; margin:10px 0 }
+
+    .s-footer .footer-block h6{
+      background:var(--grad); -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent; letter-spacing:.14em; font-weight:900; font-size:14px; margin:0 0 6px;
+    }
+    .s-footer__main .footer-block p,
+    .s-footer__main .footer-block .link-list a,
+    .s-footer__main .opening-hours,
+    .s-footer__main .opening-hours__days{ font-weight:700; color:#e5e7eb }
+    .s-footer__bottom{ max-width:var(--maxw); margin:10px auto 0; padding-top:10px; border-top:1px solid rgba(255,255,255,.06); }
+    .ss-copyright{ color:#a6a9b0; margin:0 }
+
+    /* ===== Reveal ===== */
+    .reveal{
+      opacity:0; transform:translateY(16px); filter:blur(2px);
+      transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1), filter .6s ease;
+      will-change:opacity,transform,filter;
+      transition-delay: var(--d, 0ms);
+    }
+    .reveal.in{ opacity:1; transform:none; filter:none }
+    .reveal--left  { transform: translateX(-18px) }
+    .reveal--right { transform: translateX(18px)  }
+    .reveal--left.in, .reveal--right.in{ transform:none }
+
+    /* ===== Back To Top (same look as index) ===== */
+   /* Floating 'Back to Top' */
+.backtop{
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 9999;
+
+  /* show/hide animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* visible when scrolled */
+.backtop.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backtop__label{
+  writing-mode: vertical-rl;     /* vertical text */
+  transform: rotate(180deg);     /* reading from bottom to top */
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #cfd6e3;                /* soft white/grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.backtop__btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.06); /* faint fill like your screenshot */
+  display: grid;
+  place-items: center;
+  color: #fff;                   /* arrow color via currentColor */
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .25s ease, box-shadow .25s ease,
+              background .25s ease, border-color .25s ease;
+}
+
+.backtop__btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.12);
+  border-color: #ffffff;
+}
+
+/* optional: hide on very small screens */
+@media (max-width: 420px){
+  .backtop{ right: 14px; bottom: 18px; }
+  .backtop__btn{ width: 52px; height: 52px; }
+}
+/* Floating 'Back to Top' */
+.backtop{
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 9999;
+
+  /* show/hide animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* visible when scrolled */
+.backtop.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backtop__label{
+  writing-mode: vertical-rl;     /* vertical text */
+  transform: rotate(180deg);     /* reading from bottom to top */
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #cfd6e3;                /* soft white/grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.backtop__btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.06); /* faint fill like your screenshot */
+  display: grid;
+  place-items: center;
+  color: #fff;                   /* arrow color via currentColor */
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .25s ease, box-shadow .25s ease,
+              background .25s ease, border-color .25s ease;
+}
+
+.backtop__btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.12);
+  border-color: #ffffff;
+}
+
+/* optional: hide on very small screens */
+@media (max-width: 420px){
+  .backtop{ right: 14px; bottom: 18px; }
+  .backtop__btn{ width: 52px; height: 52px; }
+}
+
+  </style>
+</head>
+
+<body id="top">
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="prelogo" aria-label="Loading">
+      <img class="prelogo__img" src="SPIDERNET LOGO(1).png" alt="Spidernet" />
+      <div class="prelogo__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="page" class="s-pagewrap ss-home">
+    <!-- NAV -->
+    <nav class="nav2" aria-label="Primary">
+      <div class="nav2-wrap">
+        <a class="nav2-logo" href="index.html">
+          <img src="SPIDERNET LOGO(1).png" alt="SPIDERNET">
+        </a>
+
+        <div class="nav2-links" role="tablist">
+          <a class="nav2-link" href="index.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg><span>Home</span>
+          </a>
+          <a class="nav2-link" href="product.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Products</span>
+          </a>
+          <a class="nav2-link" href="resources.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/></svg><span>Resources</span>
+          </a>
+          <a class="nav2-link is-active" href="contactus.html#top">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8 8a8 8 0 0 1 16 0Z"/></svg><span>Contact Us</span>
+          </a>
+          <span class="nav2-underline" aria-hidden="true"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Title -->
+    <header class="hero">
+      <h1 class="reveal">Get in touch</h1>
+      <p class="reveal" style="--d:80ms">We usually reply within one business day.</p>
+    </header>
+
+    <!-- FORM + MAP -->
+    <section class="contact-row">
+      <!-- Form -->
+      <article class="card reveal reveal--left">
+        <div class="card-head"><h3>Contact Form</h3></div>
+        <form class="card-body form-grid" id="contactForm" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div>
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="e.g. (407) 555-0123" inputmode="tel" pattern="[+\d\-\s()]{7,}" required>
+          </div>
+          <div>
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Company name">
+          </div>
+          <div>
+            <label for="email">Email (optional)</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com">
+          </div>
+          <div class="full">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+          </div>
+          <div class="full" style="display:flex; justify-content:flex-end">
+            <button class="btn" type="submit">Submit</button>
+          </div>
+          <p id="formStatus" style="grid-column:1/-1; margin:4px 2px 0; font-weight:700; display:none"></p>
+        </form>
+      </article>
+
+      <!-- Map -->
+      <article class="card reveal reveal--right">
+        <div class="card-head">
+          <h3>Our Location</h3>
+          <span style="margin-left:auto; color:var(--muted); font-weight:700; font-size:12px">
+            Tradeport Dr Unit 800, Orlando, FL 32824
+          </span>
+        </div>
+        <div class="map-embed">
+          <iframe loading="lazy" allowfullscreen
+            src="https://www.google.com/maps?q=Tradeport%20drive%20unit%20800%20Orlando%20FL%2032824&output=embed"></iframe>
+        </div>
+      </article>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer" class="container s-footer">
+      <div class="s-footer__main">
+        <div class="s-footer__main-start">
+          <div class="s-footer__logo">
+            <a class="logo" href="index.html" aria-label="Homepage"><img src="SPIDERNET LOGO(1).png" alt="SPIDERNET"></a>
+          </div>
+          <ul class="s-footer__social social-list" style="margin-left:12px">
+            <li><a href="#0" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4C3.45 3 3 3.45 3 4v16c0 .55.45 1 1 1h8.62v-6.96H10.3v-2.73h2.32v-2c0-2.33 1.42-3.6 3.5-3.6.7 0 1.4.04 2.1.11v2.42h-1.44c-1.13 0-1.35.54-1.35 1.33v1.74h2.7l-.35 2.73h-2.35V21H20c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1z"/></svg></a></li>
+            <li><a href="#0" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
+            <li><a href="#0" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7.38a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24Z"/><circle cx="16.8" cy="7.2" r="1.08"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="footer-block">
+          <h6>LOCATION</h6>
+          <p>Tradeport drive unit 800 orlando fl<br>32824</p>
+        </div>
+        <div class="footer-block">
+          <h6>CONTACTS</h6>
+          <ul class="link-list" style="list-style:none; padding:0; margin:0">
+            <li><a href="mailto:support@spidernetcontrol.com">support@spidernetcontrol.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-block">
+          <h6>OPENING HOURS</h6>
+          <ul class="opening-hours" style="list-style:none; padding:0; margin:0">
+            <li><span class="opening-hours__days">Weekdays</span> &nbsp; <span class="opening-hours__time">10:00AM - 9:00PM</span></li>
+            <li><span class="opening-hours__days">Weekends</span> &nbsp; <span class="opening-hours__time">9:00AM - 10:00PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="s-footer__bottom">
+        <p class="ss-copyright"><span>© Spidernet 2025</span></p>
+      </div>
+
+      <!-- Back To Top (same as index) -->
+ <!-- Back to Top (floating) -->
+<a href="#top" class="backtop" aria-label="Back to top">
+  <span class="backtop__label">BACK TO TOP</span>
+  <span class="backtop__btn" aria-hidden="true">
+    <!-- up-arrow icon -->
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</a>
+
+
+  <!-- Scripts -->
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Preloader hide -->
+  <script>
+    window.addEventListener('load', function(){
+      document.body.classList.add('loaded');
+      setTimeout(function(){
+        var p = document.getElementById('preloader');
+        if(p && p.parentNode) p.parentNode.removeChild(p);
+      }, 350);
+    });
+  </script>
+
+  <!-- Navbar underline logic -->
+  <script>
+    (function(){
+      const bar = document.querySelector('.nav2-links'); if(!bar) return;
+      const links = [...bar.querySelectorAll('.nav2-link')];
+      const underline = bar.querySelector('.nav2-underline');
+
+      function move(u){
+        const r=u.getBoundingClientRect(), pr=bar.getBoundingClientRect();
+        underline.style.width=r.width+'px';
+        underline.style.transform=`translateX(${r.left-pr.left}px)`;
+      }
+      const current = bar.querySelector('.nav2-link.is-active') || links[0];
+      requestAnimationFrame(()=>move(current));
+      links.forEach(a=>a.addEventListener('click',()=>{ links.forEach(l=>l.classList.remove('is-active')); a.classList.add('is-active'); move(a);} ));
+      addEventListener('resize',()=> move(bar.querySelector('.nav2-link.is-active')||links[0]));
+    })();
+  </script>
+
+  <!-- Reveal animation init -->
+  <script>
+    (() => {
+      const targets = [
+        '.hero h1', '.hero p',
+        '.contact-row > .card:nth-child(1)',
+        '.contact-row > .card:nth-child(2)'
+      ];
+      targets.forEach((sel,i)=>{
+        document.querySelectorAll(sel).forEach(el=>{
+          el.classList.add('reveal');
+          if(sel.includes('(1)')) el.classList.add('reveal--left');
+          if(sel.includes('(2)')) el.classList.add('reveal--right');
+          el.style.setProperty('--d', (i*80)+'ms');
+        });
+      });
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+      }, { threshold:.12, rootMargin:'0px 0px -6% 0px' });
+      document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+    })();
+  </script>
+
+  <!-- Demo submit -->
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const s = document.getElementById('formStatus');
+      s.style.display='block';
+      s.textContent='Thanks! Your message has been recorded.';
+      this.reset();
+    });
+  </script>
+
+  <!-- Back-to-top behavior (show on scroll + smooth to top) -->
+<script>
+  (function(){
+    const btn = document.querySelector('.backtop');
+    if(!btn) return;
+
+    // show/hide after some scroll
+    const toggle = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', toggle, { passive:true });
+    toggle();
+
+    // smooth scroll to top
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      // respect reduced motion if preferred
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top:0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  })();
+</script>
+
+  </script>
+</body>
+</html>

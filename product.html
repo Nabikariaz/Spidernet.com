@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spidernet — Products</title>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="Spidernet Logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="Spidernet Logo.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <style>
+    :root{
+      --c1-400:#1a1a66; --c1-500:#000040;
+      --neutral-50:#efefef; --neutral-200:#c0c3c2; --neutral-850:#1c1e1d; --neutral-900:#131414; --neutral-950:#090a0a;
+      --bg:var(--neutral-950); --text:#d6d9de; --head:#fff; --border:var(--neutral-850);
+      --brand-grad:linear-gradient(90deg,#000040,#1a1a66);
+      --ring: rgba(0,128,255,.35);
+    }
+    html,body{background:var(--bg); color:var(--text); scroll-behavior:smooth; overflow-x:hidden;}
+
+    /* ===== CONTACT-STYLE PRELOADER ===== */
+    #preloader{ position:fixed; inset:0; background:var(--bg); display:grid; place-items:center; z-index:9999; transition:opacity .35s ease }
+    body.loaded #preloader{ opacity:0; pointer-events:none }
+    .prelogo{ display:grid; justify-items:center; gap:10px }
+    .prelogo__img{ width:120px; height:auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)) }
+    .prelogo__dots{ display:flex; gap:8px }
+    .prelogo__dots span{ width:8px; height:8px; border-radius:999px; background:#fff; opacity:.35; animation: blink 1.2s infinite ease-in-out }
+    .prelogo__dots span:nth-child(2){ animation-delay:.15s }
+    .prelogo__dots span:nth-child(3){ animation-delay:.30s }
+    @keyframes blink{ 0%,80%,100%{opacity:.25;transform:translateY(0)} 40%{opacity:1;transform:translateY(-2px)} }
+
+    /* ===== NAVBAR ===== */
+    .nav2{--barH:64px; position:sticky; top:0; z-index:999; background:var(--bg);
+      border-bottom:1px solid rgba(255,255,255,.06); backdrop-filter:saturate(140%) blur(4px);}
+    .nav2-wrap{max-width:1200px; margin:0 auto; padding:12px 16px; min-height:var(--barH);
+      display:grid; grid-template-columns:auto 1fr; align-items:center; gap:16px;}
+    .nav2-logo,.nav2-logo a{display:flex !important; align-items:center !important; height:var(--barH)!important; line-height:0!important}
+    .nav2-logo img{height:28px!important; width:auto; display:block; margin:0; vertical-align:middle}
+    .logo img{position:static!important; top:auto!important; transform:none!important}
+    .nav2-links{position:relative; display:inline-grid; grid-auto-flow:column; gap:6px; margin:0 auto}
+    .nav2-link{display:flex; align-items:center; gap:10px; padding:9px 14px; background:transparent; border:0;
+      color:#cbd5e1; font-weight:700; font-size:14px; border-radius:10px}
+    .nav2-link:hover,.nav2-link.is-active{color:#fff}
+    .nav2-underline{position:absolute; left:0; bottom:-6px; height:3px; width:0; background:var(--brand-grad);
+      border-radius:999px; box-shadow:0 6px 18px rgba(0,32,255,.25); transform:translateX(0);
+      transition:transform .35s cubic-bezier(.22,.8,.2,1), width .35s ease}
+    @media (max-width:640px){ .nav2-wrap{grid-template-columns:1fr} .nav2-link span{display:none} .nav2-link{padding:10px} }
+
+    /* ===== PRODUCTS ===== */
+    .s-menu .section-header h2{color:#fff}
+    .menu-block__group{display:block}
+    .menu-block__cat-name{margin:0 0 14px 0; color:#fff; letter-spacing:.05em}
+
+    .menu-list{list-style:none; margin:0; padding:0}
+    .menu-list__item{
+      display:grid; grid-template-columns: 1fr auto; gap:16px; align-items:start;
+      padding:14px; border:1px solid rgba(255,255,255,.08); border-radius:12px;
+      background:rgba(255,255,255,.02); margin-bottom:12px;
+      transition:background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .menu-list__item:hover{background:rgba(255,255,255,.05)}
+    .menu-list__item h4{margin:0 0 6px 0; color:#fff}
+    .menu-list__item p{margin:0; opacity:.9}
+
+    .btn{
+      display:inline-block; padding:10px 14px; border-radius:10px; font-weight:800; letter-spacing:.02em;
+      border:1px solid rgba(255,255,255,.18); background:transparent; color:#fff; text-decoration:none;
+      transition:background .25s ease, border-color .25s ease, transform .15s ease;
+      white-space:nowrap; align-self:center;
+    }
+    .btn:hover{background:rgba(255,255,255,.08); border-color:#fff}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:var(--brand-grad); border-color:transparent}
+
+    /* ===== FOOTER ===== */
+    .s-footer__top{display:none !important}
+    .s-footer__main{margin-top:36px; border-top:1px solid rgba(255,255,255,.08); padding-top:28px}
+    .s-footer .footer-block h6{
+      background:var(--brand-grad); -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent; letter-spacing:.14em; font-weight:900; font-size:clamp(20px,2.2vw,26px)
+    }
+    .ss-copyright{color:#a6a9b0}
+
+    /* ===== Reveal ===== */
+    .reveal{opacity:0; transform:translateY(16px) scale(.98); filter:blur(2px);
+      transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease}
+    .reveal.in{opacity:1; transform:none; filter:none}
+    .reveal{transition-delay:var(--d,0ms)}
+
+    /* ===== MODAL (overlay) — arrows only ===== */
+    .modal{position:fixed; inset:0; display:none; place-items:center; z-index:10000}
+    .modal.is-open{display:grid}
+    .modal__backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6); backdrop-filter:saturate(120%) blur(2px)}
+    .modal__panel{
+      position:relative; width:min(880px, 92vw); max-height:88vh; overflow:hidden;
+      background:#0e0f10; border:1px solid rgba(255,255,255,.12); border-radius:16px;
+      box-shadow:0 24px 60px rgba(0,0,0,.5);
+      display:grid; grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto;
+      animation: pop .18s ease-out both;
+    }
+    @keyframes pop{ from{ transform: scale(.98); opacity:.6 } to{ transform:none; opacity:1 } }
+    .modal__head{display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal__title{margin:0; color:#fff; font-size:18px; font-weight:800}
+    .modal__close{border:0; background:transparent; color:#cbd5e1; cursor:pointer; padding:6px; border-radius:8px}
+    .modal__close:hover{background:rgba(255,255,255,.08); color:#fff}
+
+    .modal__body{display:grid; grid-template-columns: 1.05fr .95fr; gap:16px; padding:14px 16px}
+    .modal__media{position:relative; border:1px solid rgba(255,255,255,.08); border-radius:12px; overflow:hidden; background:#0b0c0f}
+    .modal__media img{display:block; width:100%; height:340px; object-fit:contain; background:#0b0c0f}
+
+    /* slider arrows */
+    .slider-nav button{
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:38px; height:38px; border-radius:999px; border:1px solid rgba(255,255,255,.35);
+      background:rgba(0,0,0,.45); color:#fff; display:grid; place-items:center; cursor:pointer;
+      transition:background .2s ease, border-color .2s ease, transform .08s ease;
+    }
+    .slider-nav button:hover{background:rgba(255,255,255,.12); border-color:#fff}
+    .slider-prev{left:10px}
+    .slider-next{right:10px}
+    .slider-nav svg{width:18px; height:18px}
+
+    /* hide the old thumb/dots area entirely */
+    .modal__thumbs{display:none !important;}
+
+    .modal__desc{font-size:14px; line-height:1.7}
+    .modal__desc p{margin:.3rem 0 1rem}
+
+    .modal__cta{display:flex; gap:10px; padding:0 16px 16px}
+
+    @media (max-width:860px){
+      .modal__body{grid-template-columns:1fr}
+      .modal__media img{height:260px}
+    }
+    @media (max-width:480px){
+      .modal__panel{width:96vw; max-height:92vh; border-radius:14px}
+    }
+
+    /* ===== Back-to-top: button only (up arrow) ===== */
+   /* Floating 'Back to Top' */
+.backtop{
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 9999;
+
+  /* show/hide animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* visible when scrolled */
+.backtop.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backtop__label{
+  writing-mode: vertical-rl;     /* vertical text */
+  transform: rotate(180deg);     /* reading from bottom to top */
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #cfd6e3;                /* soft white/grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.backtop__btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.06); /* faint fill like your screenshot */
+  display: grid;
+  place-items: center;
+  color: #fff;                   /* arrow color via currentColor */
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .25s ease, box-shadow .25s ease,
+              background .25s ease, border-color .25s ease;
+}
+
+.backtop__btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.12);
+  border-color: #ffffff;
+}
+
+/* optional: hide on very small screens */
+@media (max-width: 420px){
+  .backtop{ right: 14px; bottom: 18px; }
+  .backtop__btn{ width: 52px; height: 52px; }
+}
+
+  </style>
+</head>
+
+<body id="top">
+  <!-- PRELOADER -->
+  <div id="preloader" aria-label="Loading">
+    <div class="prelogo">
+      <img class="prelogo__img" src="SPIDERNET LOGO(1).png" alt="Spidernet" />
+      <div class="prelogo__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="page" class="s-pagewrap ss-home">
+    <!-- ===== NAVBAR ===== -->
+    <nav class="nav2" aria-label="Primary">
+      <div class="nav2-wrap">
+        <a class="nav2-logo" href="index.html">
+          <img src="SPIDERNET LOGO(1).png" alt="SPIDERNET">
+        </a>
+
+        <div class="nav2-links" role="tablist">
+          <a class="nav2-link" href="index.html#top" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg><span>Home</span></a>
+          <a class="nav2-link is-active" href="product.html" role="tab" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Products</span></a>
+          <a class="nav2-link" href="resources.html" role="tab"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v2H3zM3 11h12v2H3zM3 17h18v2H3z"/></svg><span>Resources</span></a>
+          <a class="nav2-link" href="contactus.html" role="tab"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8 8a8 8 0 0 1 16 0Z"/></svg><span>Contact Us</span></a>
+          <span class="nav2-underline" aria-hidden="true"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== PRODUCTS ===== -->
+    <section id="menu" class="container s-menu target-section">
+      <div class="row s-menu__content">
+        <div class="column xl-4 lg-5 md-12 s-menu__content-start">
+          <div class="section-header" data-num="02">
+            <h2 class="text-display-title">Our Products</h2>
+          </div>
+
+          <nav class="tab-nav">
+            <ul class="tab-nav__list">
+              <li><a href="#tab-flying-uv"><span>Flying Insect (UV Light Traps)</span>
+                <svg viewBox="0 0 24 24"><path d="m14.523 18.787 6.255-6.26a.75.75 0 0 0 0-1.06l-6.255-6.258a.75.75 0 0 0-1.056 1.056l4.978 4.978H3.75a.75.75 0 0 0 0 1.5h14.695l-4.979 4.98a.75.75 0 0 0 1.057 1.064Z"/></svg>
+              </a></li>
+              <li><a href="#tab-crawling-rodent"><span>Crawling Insect / Rodent</span>
+                <svg viewBox="0 0 24 24"><path d="m14.523 18.787 6.255-6.26a.75.75 0 0 0 0-1.06l-6.255-6.258a.75.75 0 0 0-1.056 1.056l4.978 4.978H3.75a.75.75 0 0 0 0 1.5h14.695l-4.979 4.98a.75.75 0 0 0 1.057 1.064Z"/></svg>
+              </a></li>
+              <li><a href="#tab-agri"><span>Agricultural Traps</span>
+                <svg viewBox="0 0 24 24"><path d="m14.523 18.787 6.255-6.26a.75.75 0 0 0 0-1.06l-6.255-6.258a.75.75 0 0 0-1.056 1.056l4.978 4.978H3.75a.75.75 0 0 0 0 1.5h14.695l-4.979 4.98a.75.75 0 0 0 1.057 1.064Z"/></svg>
+              </a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="column xl-8 lg-7 md-12 s-menu__content-end">
+          <div class="tab-content menu-block">
+
+            <!-- ============ TAB 1: Flying Insect (UV) ============ -->
+            <div id="tab-flying-uv" class="menu-block__group tab-content__item">
+              <h6 class="menu-block__cat-name">Flying Insect (UV Light Traps)</h6>
+              <ul class="menu-list">
+                <li class="menu-list__item"
+                    data-title="UV Wall Trap — HACCP Slim"
+                    data-desc="Slim, silent wall unit for food facilities. Shatterproof tubes, tool-less glue board change, 180–220 m² coverage."
+                    data-images="Fly 1.png,Fly 2.png">
+                  <div class="menu-list__item-desc">
+                    <h4>UV Wall Trap</h4>
+                    <p>Slim, silent wall unit for food facilities. Shatterproof tubes, tool-less glue board change, 180–220 m² coverage.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="UV Ceiling Trap — 360° Attraction"
+                    data-desc="360° attraction, stainless housing, suspended mount. Ideal for packaging halls and corridors."
+                    data-images="Fly 2.png">
+                  <div class="menu-list__item-desc">
+                    <h4>UV Ceiling Trap</h4>
+                    <p>360° attraction, stainless housing, suspended mount. Ideal for packaging halls and corridors.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="UV IP65 — Outdoor/High-Moisture"
+                    data-desc="Weather-sealed for harsh or humid areas. High output with low power draw for docks and waste zones."
+                    data-images="Fly 4.png">
+                  <div class="menu-list__item-desc">
+                    <h4>UV IP65</h4>
+                    <p>Weather-sealed for harsh or humid areas. High output with low power draw for docks and waste zones.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="Decor UV — Front of House"
+                    data-desc="Decor-style front-of-house UV unit with discreet capture to maintain guest-facing aesthetics."
+                    data-images="Fly 5.png">
+                  <div class="menu-list__item-desc">
+                    <h4>Decor UV</h4>
+                    <p>Decor-style front-of-house UV unit with discreet capture to maintain guest-facing aesthetics.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ============ TAB 2: Crawling Insect / Rodent ============ -->
+            <div id="tab-crawling-rodent" class="menu-block__group tab-content__item">
+              <h6 class="menu-block__cat-name">Crawling Insect / Rodent</h6>
+              <ul class="menu-list">
+                <li class="menu-list__item"
+                    data-title="Glue Boards — Food Safe"
+                    data-desc="Non-toxic, UV-stable adhesive with printed grid for counts. Sizes for wall units and low-profile floor stations."
+                    data-images="ro 1.png">
+                  <div class="menu-list__item-desc">
+                    <h4>Glue Boards</h4>
+                    <p>Non-toxic, UV-stable adhesive with printed grid for counts. Sizes for wall units and low-profile floor stations.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="Rodent Station — Tamper-Resistant"
+                    data-desc="Tamper-resistant bait/trap station with keyed access and internal fixing points. IPM-friendly design."
+                    data-images="images/products/rodent-station-1.jpg">
+                  <div class="menu-list__item-desc">
+                    <h4>Rodent Station</h4>
+                    <p>Tamper-resistant bait/trap station with keyed access and internal fixing points. IPM-friendly design.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="Crawling Insect Station — Low Profile"
+                    data-desc="Low profile for tight spaces under equipment; accepts lure tablets or small glue pads."
+                    data-images="images/products/insect-station-1.jpg">
+                  <div class="menu-list__item-desc">
+                    <h4>Crawling Insect Station</h4>
+                    <p>Low profile for tight spaces under equipment; accepts lure tablets or small glue pads.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- ============ TAB 3: Agricultural Traps ============ -->
+            <div id="tab-agri" class="menu-block__group tab-content__item">
+              <h6 class="menu-block__cat-name">Agricultural Traps</h6>
+              <ul class="menu-list">
+                <li class="menu-list__item"
+                    data-title="Delta Trap — Pheromone Ready"
+                    data-desc="Reusable, weather-resistant delta design for moth monitoring. Fits standard sticky liners and lures."
+                    data-images="images/products/delta-trap-1.jpg,images/products/delta-trap-2.jpg">
+                  <div class="menu-list__item-desc">
+                    <h4>Delta Trap</h4>
+                    <p>Reusable, weather-resistant delta design for moth monitoring. Fits standard sticky liners and lures.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="Water/Light Bucket Trap"
+                    data-desc="High-capture bucket trap for fruit flies and noctuids; optional UV beacon or lure cups."
+                    data-images="images/products/water-bucket-1.jpg">
+                  <div class="menu-list__item-desc">
+                    <h4>Water/Light Bucket Trap</h4>
+                    <p>High-capture bucket trap for fruit flies and noctuids; optional UV beacon or lure cups.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+
+                <li class="menu-list__item"
+                    data-title="Sticky Panel Cards"
+                    data-desc="Blue/Yellow sticky panels for thrips/aphids/whitefly. UV-stable adhesive, rain guards available."
+                    data-images="images/products/panel-trap-1.jpg">
+                  <div class="menu-list__item-desc">
+                    <h4>Sticky Panel Cards</h4>
+                    <p>Blue/Yellow sticky panels for thrips/aphids/whitefly. UV-stable adhesive, rain guards available.</p>
+                  </div>
+                  <a class="btn read-more" href="#0">Read more</a>
+                </li>
+              </ul>
+            </div>
+
+          </div><!-- /.menu-block -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GALLERY ===== -->
+    <section id="gallery" class="container s-gallery target-section">
+      <div class="row s-gallery__header">
+        <div class="column xl-12 section-header-wrap">
+          <div class="section-header" data-num="03">
+            <h2 class="text-display-title">Gallery</h2>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-items grid-cols grid-cols--wrap">
+        <div class="gallery-items__item grid-cols__column reveal">
+          <a href="images/gallery/large/uv-wall-1.jpg" class="gallery-items__item-thumb glightbox">
+            <img src="images/gallery/gallery-01.jpg" alt="UV wall trap install">
+          </a>
+        </div>
+        <div class="gallery-items__item grid-cols__column reveal" style="--d:80ms">
+          <a href="images/gallery/large/rodent-station-1.jpg" class="gallery-items__item-thumb glightbox">
+            <img src="images/gallery/gallery-02.jpg" alt="Rodent station in plant">
+          </a>
+        </div>
+        <div class="gallery-items__item grid-cols__column reveal" style="--d:160ms">
+          <a href="images/gallery/large/delta-trap-field-1.jpg" class="gallery-items__item-thumb glightbox">
+            <img src="images/gallery/gallery-03.jpg" alt="Delta trap in field">
+          </a>
+        </div>
+        <div class="gallery-items__item grid-cols__column reveal" style="--d:240ms">
+          <a href="images/gallery/large/sticky-cards-1.jpg" class="gallery-items__item-thumb glightbox">
+            <img src="images/gallery/gallery-04.jpg" alt="Sticky cards in greenhouse">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer" class="container s-footer">
+      <div class="row s-footer__main">
+        <div class="column xl-3 lg-12 footer-block s-footer__main-start">
+          <div class="s-footer__logo">
+            <a class="logo" href="index.html">
+              <img src="SPIDERNET LOGO(1).png" alt="Homepage">
+            </a>
+          </div>
+          <ul class="s-footer__social social-list">
+            <li><a href="#0" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4C3.45 3 3 3.45 3 4v16c0 .55.45 1 1 1h8.62v-6.96H10.3v-2.73h2.32v-2c0-2.33 1.42-3.6 3.5-3.6.7 0 1.4.04 2.1.11v2.42h-1.44c-1.13 0-1.35.54-1.35 1.33v1.74h2.7l-.35 2.73h-2.35V21H20c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1z"/></svg></a></li>
+            <li><a href="#0" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211 .921-.46l2.211-2.15 4.599 3.397c.848 .467 1.457 .227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
+            <li><a href="#0" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7.38a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24Zm0 7.62a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><circle cx="16.8" cy="7.2" r="1.08"/><path d="M20.53 6.11a4.67 4.67 0 0 0-2.63-2.63c-.7-.26-1.44-.4-2.19-.42C14.79 3 14.48 3 12 3s-2.79 0-3.71 .06c-.75 .02-1.49 .16-2.18 .42a4.67 4.67 0 0 0-2.63 2.63c-.26 .7-.4 1.44-.42 2.19Z"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="column xl-9 lg-12 s-footer__main-end grid-cols grid-cols--wrap">
+          <div class="grid-cols__column footer-block">
+            <h6>Location</h6>
+            <p>2663 Tradeport Dr #800<br>Orlando, FL 32824</p>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Contacts</h6>
+            <ul class="link-list">
+              <li><a href="mailto:support@spidernetcontrol.com">support@spidernetcontrol.com</a></li>
+          
+            </ul>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Opening Hours</h6>
+            <ul class="opening-hours">
+              <li><span class="opening-hours__days">Weekdays</span> <span class="opening-hours__time">10:00am - 9:00pm</span></li>
+              <li><span class="opening-hours__days">Weekends</span> <span class="opening-hours__time">9:00am - 10:00pm</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row s-footer__bottom">
+        <div class="column xl-6 lg-12">
+          <p class="ss-copyright"><span>© Spidernet 2025</span></p>
+        </div>
+      </div>
+
+      <!-- Back to top (button only) -->
+      <div class="ss-go-top">
+        <a id="goTopBtn" href="#top" title="Back to Top" aria-label="Back to Top">
+          <!-- Up arrow -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </a>
+        <span>Back To Top</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal" id="productModal" aria-hidden="true" aria-modal="true" role="dialog">
+    <div class="modal__backdrop" data-dismiss></div>
+    <div class="modal__panel" role="document">
+      <header class="modal__head">
+        <h3 class="modal__title" id="modalTitle">Product</h3>
+        <button class="modal__close" type="button" aria-label="Close" data-dismiss>✕</button>
+      </header>
+
+      <div class="modal__body">
+        <div class="modal__media">
+          <img id="modalMainImg" src="" alt="">
+          <div class="slider-nav">
+            <button class="slider-prev" type="button" aria-label="Previous">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="slider-next" type="button" aria-label="Next">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="m8.59 16.59 1.41 1.41L16 12 10 6 8.59 7.41 12.17 11z"/></svg>
+            </button>
+          </div>
+          <!-- thumbs/dots removed -->
+          <div class="modal__thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal__desc" id="modalDesc"></div>
+      </div>
+
+      <div class="modal__cta">
+        <a href="contactus.html" class="btn primary">Contact for details</a>
+        <a href="#" class="btn" id="modalDownload" download>Download image</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Preloader fade + remove -->
+  <script>
+    window.addEventListener('load', function(){
+      document.body.classList.add('loaded');
+      setTimeout(function(){
+        var p = document.getElementById('preloader');
+        if(p && p.parentNode) p.parentNode.removeChild(p);
+      },400 );
+    });
+  </script>
+
+  <!-- Navbar underline + active state -->
+  <script>
+  (() => {
+    const bar = document.querySelector('.nav2-links');
+    if (!bar) return;
+    const links = [...bar.querySelectorAll('.nav2-link')];
+    const underline = bar.querySelector('.nav2-underline');
+
+    function moveTo(el){
+      if(!el) return;
+      const r = el.getBoundingClientRect(), pr = bar.getBoundingClientRect();
+      underline.style.width = r.width + 'px';
+      underline.style.transform = `translateX(${r.left - pr.left}px)`;
+    }
+    function setActiveByLocation(){
+      let active =
+        links.find(a => a.pathname && location.pathname.endsWith(a.pathname)) ||
+        links.find(a => a.hash && a.hash === location.hash) || links[0];
+      links.forEach(a => a.classList.toggle('is-active', a === active));
+      requestAnimationFrame(() => moveTo(active));
+    }
+    links.forEach(a => {
+      a.addEventListener('click', e => {
+        if (a.getAttribute('href').startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(a.hash);
+          if (target) {
+            window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+            history.replaceState(null, '', a.hash);
+          }
+        }
+        links.forEach(x => x.classList.remove('is-active'));
+        a.classList.add('is-active');
+        moveTo(a);
+      });
+    });
+    window.addEventListener('resize', () => moveTo(bar.querySelector('.is-active')));
+    setActiveByLocation();
+  })();
+  </script>
+
+  <!-- Auto Reveal -->
+  <script>
+  (() => {
+    const sels = ['.section-header','.menu-block','.menu-list__item','.gallery-items__item','.s-footer__main .footer-block'];
+    sels.forEach(sel => {
+      document.querySelectorAll(sel).forEach((el,i) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--d', (80*(i%8))+'ms');
+      });
+    });
+    const io = new IntersectionObserver((es)=> es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),
+      { rootMargin:'0px 0px -10% 0px', threshold:.1 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  })();
+  </script>
+
+  <!-- Tabs + MODAL (arrows-only slider) + Back-to-top click -->
+  <script>
+  (() => {
+    // Tabs
+    const groups = [...document.querySelectorAll('.tab-content__item')];
+    const tabLinks = document.querySelectorAll('.tab-nav a');
+
+    function activateGroupById(id){
+      const g = document.querySelector(id);
+      if(!g) return;
+      groups.forEach(x => x.classList.toggle('is-active', x === g));
+    }
+    tabLinks.forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if(id && id.startsWith('#')){
+          e.preventDefault();
+          activateGroupById(id);
+        }
+      });
+    });
+    if(location.hash && document.querySelector(location.hash)){
+      activateGroupById(location.hash);
+    } else {
+      activateGroupById('#tab-flying-uv');
+    }
+
+    // Modal + simple slider
+    const modal = document.getElementById('productModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalMainImg = document.getElementById('modalMainImg');
+    const modalDownload = document.getElementById('modalDownload');
+    const btnPrev = document.querySelector('.slider-prev');
+    const btnNext = document.querySelector('.slider-next');
+
+    let slides = []; // array of src
+    let idx = 0;
+
+    function setSlide(i){
+      if(!slides.length) return;
+      idx = (i + slides.length) % slides.length;
+      modalMainImg.src = slides[idx];
+      modalDownload.href = slides[idx];
+    }
+
+    function openModal(title, desc, images){
+      slides = images.length ? images : ['SPIDERNET LOGO(1).png'];
+      idx = 0;
+      modalTitle.textContent = title || 'Product';
+      modalDesc.innerHTML = `<p>${(desc||'').replace(/</g,'&lt;')}</p>`;
+      setSlide(0);
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden','false');
+      document.addEventListener('keydown', escClose);
+    }
+
+    function closeModal(){
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden','true');
+      document.removeEventListener('keydown', escClose);
+    }
+    function escClose(e){ if(e.key === 'Escape') closeModal(); }
+
+    modal.querySelectorAll('[data-dismiss]').forEach(el => el.addEventListener('click', closeModal));
+    btnPrev.addEventListener('click', () => setSlide(idx-1));
+    btnNext.addEventListener('click', () => setSlide(idx+1));
+
+    // Bind Read more buttons
+    document.querySelectorAll('.read-more').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const li = btn.closest('.menu-list__item');
+        const title = li.dataset.title || li.querySelector('h4')?.textContent?.trim();
+        const desc = li.dataset.desc || li.querySelector('p')?.textContent?.trim();
+        const images = (li.dataset.images || '').split(',').map(s => s.trim()).filter(Boolean);
+        openModal(title, desc, images);
+      });
+    });
+
+    // Back-to-top button behavior (force top)
+    <script>
+  (function(){
+    const btn = document.querySelector('.backtop');
+    if(!btn) return;
+
+    // show/hide after some scroll
+    const toggle = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', toggle, { passive:true });
+    toggle();
+
+    // smooth scroll to top
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      // respect reduced motion if preferred
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top:0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  })();
+</script>
+
+  </script>
+</body>
+</html>

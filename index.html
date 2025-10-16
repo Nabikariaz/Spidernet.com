@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spidernet</title>
+
+  <script>
+    document.documentElement.classList.remove('no-js');
+    document.documentElement.classList.add('js');
+  </script>
+
+  <!-- Theme CSS (keep your existing) -->
+  <link rel="stylesheet" href="css/vendor.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Spidernet Logo.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Spidernet Logo.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- ================= Custom styles ================= -->
+  <style>
+    :root{
+      --c1-400:#1a1a66; --c1-500:#000040;
+      --neutral-50:#efefef; --neutral-200:#bfc1c0; --neutral-850:#1c1e1d; --neutral-950:#090a0a;
+      --brand-grad:linear-gradient(90deg,#000040,#1a1a66);
+      --bg:var(--neutral-950); --text:var(--neutral-200); --head:#fff; --border:var(--neutral-850);
+    }
+    html,body{background:var(--bg); color:var(--text);}
+    .about-stats{ justify-content:center; flex-wrap:nowrap; }
+
+    /* ===== NAVBAR ===== */
+    .nav2{ --barH:64px; position:sticky; top:0; z-index:9999;
+      background:var(--bg); border-bottom:1px solid rgba(255,255,255,.06);
+      backdrop-filter:saturate(140%) blur(4px);
+    }
+    .nav2-wrap{max-width:1200px;margin:0 auto;padding:12px 16px;min-height:var(--barH);
+      display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;}
+    .nav2-logo,.nav2-logo a{display:flex;align-items:center;height:var(--barH);line-height:0}
+    .nav2-logo img{height:28px;width:auto;display:block}
+    .nav2-links{position:relative;display:inline-grid;grid-auto-flow:column;gap:6px;margin:0 auto}
+    .nav2-link{display:flex;align-items:center;gap:10px;padding:9px 14px;border:0;background:transparent;
+      color:#cbd5e1;font-weight:700;font-size:14px;border-radius:10px;cursor:pointer}
+    .nav2-link:hover,.nav2-link.is-active{color:#fff}
+    .nav2-underline{position:absolute;left:0;bottom:-6px;height:3px;width:0;background:var(--brand-grad);
+      border-radius:999px;box-shadow:0 6px 18px rgba(0,32,255,.25);transform:translateX(0);
+      transition:transform .35s cubic-bezier(.22,.8,.2,1),width .35s ease;z-index:2}
+    @media (max-width:640px){ .nav2-wrap{grid-template-columns:1fr} .nav2-link span{display:none} .nav2-link{padding:10px} }
+
+    /* ===== INTRO / HERO ===== */
+    .s-intro .grid-block::before,
+    .s-intro .grid-block::after,
+    .s-intro__content::before,
+    .s-intro__content::after,
+    .s-intro .intro-header::before,
+    .s-intro .intro-header::after{content:none!important;display:none!important}
+
+    .intro-header__overline{position:relative;color:#fff}
+    .intro-header__overline::before{
+      content:"";position:absolute;left:-140px;top:50%;transform:translateY(-50%);
+      width:140px;height:2px;background:var(--brand-grad);border-radius:999px
+    }
+
+    /* side image + text block */
+    .intro-block-content{position:relative;margin-top:20px;padding-top:24px;border-top:none!important}
+    .intro-block-content::before{ content:none !important; } /* kill old thin line */
+    .intro-block-content__pic img{
+      max-width: 68%;           /* << image smaller here */
+      height:auto;
+      display:block;
+      margin:0 auto;
+      transition:transform .5s ease,filter .5s ease;
+    }
+    .intro-block-content__pic:hover img{transform:scale(1.035);filter:saturate(1.05) contrast(1.03)}
+
+    /* Full-width blue bar under intro text/images */
+    .hero-underbar{
+      display:block;
+      width:100%;
+      height:3px;
+      margin:16px 0 0;
+      background:var(--brand-grad);
+    }
+
+    /* Optional main hero image (if used) */
+    .intro-pic-primary img{
+      max-width:86%;
+      height:auto;
+      display:block;
+      margin:0 auto;
+      transition:transform .5s ease,filter .5s ease;
+    }
+    .intro-pic-primary:hover img{transform:scale(1.035);filter:saturate(1.05) contrast(1.03)}
+
+    @media (max-width:640px){
+      .s-intro,.intro,.s-intro__content{margin-top:0!important;padding-top:16px!important;min-height:unset!important}
+      .intro-block-content__pic img{ max-width:78%; }
+    }
+
+    /* ===== ABOUT ===== */
+    .about-section{background:linear-gradient(180deg,#fff 0%,#f8faff 100%);color:#111;padding:72px clamp(16px,3vw,40px)}
+    .about-container{max-width:1200px;margin:0 auto}
+    .about-head{text-align:center;margin-bottom:28px}
+    .about-title{margin:0;font-size:clamp(28px,4.2vw,48px);font-weight:800;color:#0c1220}
+    .about-head .title-underline{
+      width:140px;height:3px;margin:12px auto 24px;background:var(--brand-grad);
+      border-radius:999px;box-shadow:0 6px 18px rgba(0,32,255,.25);
+    }
+    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3.8vw,52px);align-items:start}
+    @media (max-width:1024px){.about-grid{grid-template-columns:1fr}}
+    .media-frame{background:#fff;border:1px solid #e8e8ef;border-radius:18px;padding:12px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.08)}
+    .media-frame img{display:block;width:100%;height:auto;border-radius:12px;transition:transform .5s ease,filter .5s ease}
+    .media-frame:hover img{transform:scale(1.04);filter:saturate(1.05) contrast(1.02)}
+    .media-caption{text-align:center;color:#6b7280;margin-top:10px}
+    .about-copy{display:grid;gap:16px}
+    .about-block{background:#fff;border:1px solid #e8e8ef;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .35s ease,box-shadow .35s ease}
+    .about-block:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.08)}
+    .block-title{margin:0 0 8px;font-weight:800;color:#000040}
+    .about-block p{margin:0;color:#374151;line-height:1.7}
+    .about-stats{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap}
+    .stat{min-width:120px;text-align:center;background:#fff;border:1px solid #e8e8ef;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.06);transition:transform .3s ease}
+    .stat:hover{transform:translateY(-3px)}
+    .counter{display:block;font-weight:800;font-size:clamp(22px,3.2vw,30px);background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+    .stat span{display:block;margin-top:6px;color:#6b7280}
+
+    /* ===== CLIENTS ===== */
+    .clients {
+      background: linear-gradient(180deg,#f8faff 0%, #ffffff 100%);
+      padding: 56px clamp(16px,3vw,40px);
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+    .clients .about-title { color:#0c1220; text-align:center; }
+    .clients .title-underline {
+      display:block; height:4px; width:140px; background:var(--brand-grad);
+      border-radius:999px; margin:10px auto 0;
+    }
+    .logo-slider{ max-width:1100px; margin:28px auto 0; overflow:hidden; position:relative; }
+    .logo-track{ display:flex; gap:56px; align-items:center; width:max-content; animation:slideLogos 22s linear infinite; }
+    .logo-track img{ height:56px; width:auto; object-fit:contain; filter:none; opacity:1; transform:none; }
+    .logo-slider:hover .logo-track{ animation-play-state:paused; }
+    @keyframes slideLogos{ 0%{ transform: translateX(0);} 100%{ transform: translateX(-50%);} }
+    @media (max-width:520px){ .logo-track{ gap:32px; } .logo-track img{ height:44px; } }
+
+    /* ===== TESTIMONIALS (dark, single-center) ===== */
+    .testi{ background: transparent; padding-top: 48px; padding-bottom: 14px; }
+    .testi .container{ max-width:1000px; margin:0 auto; }
+    .testi-title{ text-align:center; font-weight:900; letter-spacing:.06em; margin:0; color: var(--head); }
+    .testi-title::after{ content:""; display:block; width:120px; height:4px; margin:12px auto 0; background: var(--brand-grad); border-radius:999px; }
+    .testi-swiper{ margin-top:22px; overflow:hidden; }
+    .testi-card{ text-align:center; padding:20px 18px; }
+    .testi-stars{ font-size:22px; color:#f5b400; letter-spacing:2px; margin-bottom:12px; }
+    .testi-quote{ font-size:18px; line-height:1.7; color: var(--text); margin:0 0 10px; }
+    .testi-author{ font-weight:700; color:#a6a9b0; }
+    .testi .swiper-pagination{ position:static; margin-top:10px; }
+    .testi .swiper-pagination-bullet{ background:#6b7280; opacity:.7; }
+    .testi .swiper-pagination-bullet-active{ background:#ffffff; opacity:1; }
+    .testi .swiper-slide{ opacity:0; } .testi .swiper-slide.swiper-slide-active{ opacity:1; }
+
+    /* ===== FOOTER ===== */
+    .s-footer{padding-bottom:28px}
+    .s-footer__main{margin-top:18px;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
+    .s-footer .footer-block h6{
+      background:var(--brand-grad);-webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;letter-spacing:.14em;font-weight:900;font-size:clamp(20px,2.2vw,26px)
+    }
+    .s-footer__logo img{height:20px;width:auto;display:block}
+    .s-footer__social{display:flex;gap:12px;margin-top:10px}
+    .s-footer__social svg{width:20px;height:20px;fill:#cbd5e1}
+    .ss-copyright{color:#a6a9b0}
+
+    /* ===== Back to Top: put at bottom (not floating) ===== */
+   /* Floating 'Back to Top' */
+.backtop{
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 9999;
+
+  /* show/hide animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* visible when scrolled */
+.backtop.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backtop__label{
+  writing-mode: vertical-rl;     /* vertical text */
+  transform: rotate(180deg);     /* reading from bottom to top */
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #cfd6e3;                /* soft white/grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.backtop__btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.06); /* faint fill like your screenshot */
+  display: grid;
+  place-items: center;
+  color: #fff;                   /* arrow color via currentColor */
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .25s ease, box-shadow .25s ease,
+              background .25s ease, border-color .25s ease;
+}
+
+.backtop__btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.12);
+  border-color: #ffffff;
+}
+
+/* optional: hide on very small screens */
+@media (max-width: 420px){
+  .backtop{ right: 14px; bottom: 18px; }
+  .backtop__btn{ width: 52px; height: 52px; }
+}
+
+  </style>
+</head>
+
+<body id="top">
+  <!-- preloader (optional) -->
+  <div id="preloader">
+    <div id="loader" class="dots-fade">
+      <img src="Spidernet Logo.png" alt="Loading..." style="width:5000px;height:auto;">
+    </div>
+  </div>
+
+  <div id="page" class="s-pagewrap ss-home">
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="nav2" aria-label="Primary">
+      <div class="nav2-wrap">
+        <a class="nav2-logo" href="index.html">
+          <img src="SPIDERNET LOGO(1).png" alt="SPIDERNET"/>
+        </a>
+
+        <div class="nav2-links" role="tablist">
+          <button class="nav2-link is-active" data-href="#home" role="tab" aria-selected="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg>
+            <span>Home</span>
+          </button>
+
+          <button class="nav2-link" data-href="product.html" role="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+            <span>Products</span>
+          </button>
+
+          <button class="nav2-link" data-href="resources.html" role="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h12v4H6zM4 8h16v12H4z"/></svg>
+            <span>Resources</span>
+          </button>
+
+          <button class="nav2-link" data-href="contactus.html" role="tab">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8 8a8 8 0 0 1 16 0Z"/></svg>
+            <span>Contact Us</span>
+          </button>
+
+          <span class="nav2-underline" aria-hidden="true"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ================= INTRO / HERO ================= -->
+    <section id="home" class="container s-intro target-section">
+      <div class="grid-block s-intro__content">
+        <div class="intro-header">
+          <div class="intro-header__overline">Welcome to</div>
+          <h1 class="intro-header__big-type">Spidernet</h1>
+        </div>
+
+        <!-- (optional) main hero image -->
+        <figure class="intro-pic-primary">
+          <!-- <img src="Spidernet Artwork.png" alt="Primary visual"> -->
+        </figure>
+
+        <div class="intro-block-content">
+          <figure class="intro-block-content__pic">
+            <img src="Spidernet Logo.png" alt="Spider logo">
+          </figure>
+
+          <div class="intro-block-content__text-wrap">
+            <i class="hero-underbar" aria-hidden="true"></i>
+            <p class="intro-block-content__text">
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum, blanditiis, architecto rerum
+              repellendus itaque porro ex nostrum ut nesciunt aut dolore delectus.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="about-section">
+      <div class="about-container">
+        <header class="about-head">
+          <h2 class="about-title">About Us</h2>
+          <i class="title-underline" aria-hidden="true"></i>
+        </header>
+
+        <div class="about-grid">
+          <figure class="about-media">
+            <div class="media-frame">
+              <img src="Spidernet Artwork.png" alt="Spidernet booth" loading="lazy" />
+            </div>
+            <figcaption class="media-caption">Our booth &amp; display setup</figcaption>
+          </figure>
+
+          <div class="about-copy">
+            <article class="about-block">
+              <h3 class="block-title">Spidernet Control LLC</h3>
+              <p>
+                Spidernet Control, LLC is a family owned and operated business that expanded operations
+                into the USA market in 2014. Elix Innova S.A. de C.V. in Mexico, was incorporated in 2011
+                from parent company MEGA CONTROL established in 1994. The history of MEGA CONTROL is
+                extensive and encompassed urban and agricultural Integrated Pest Management. In 2002 it
+                was certified ISO 9000…
+              </p>
+            </article>
+
+            <article class="about-block">
+              <h3 class="block-title">Our Mission</h3>
+              <p>
+                We innovate, develop, produce and distribute custom-made IPM solutions with a low
+                environmental footprint at competitive pricing—a viable alternative to pesticide dispersion.
+              </p>
+            </article>
+
+            <div class="about-stats">
+              <div class="stat"><strong class="counter" data-target="10" data-suffix="+">0</strong><span>Years</span></div>
+              <div class="stat"><strong class="counter" data-target="250" data-suffix="+">0</strong><span>Projects</span></div>
+              <div class="stat"><strong class="counter" data-target="98" data-suffix="%">0</strong><span>Satisfaction</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= CLIENTS ================= -->
+    <section id="clients" class="clients">
+      <div class="about-container">
+        <header class="about-head">
+          <h2 class="about-title">Clients Served</h2>
+          <i class="title-underline" aria-hidden="true"></i>
+        </header>
+
+        <div class="logo-slider">
+          <div class="logo-track">
+            <img src="Picture6.png" alt="Terminix">
+            <img src="Picture4.png" alt="Celanese">
+            <img src="Picture5.png" alt="Green Giant">
+            <img src="Picture1.png" alt="Unilever">
+            <img src="Picture3.png" alt="Nestlé">
+            <img src="Picture7.png" alt="Dr Pepper">
+            <img src="Picture2.png" alt="Walmart">
+
+            <img src="Picture6.png" alt="Terminix">
+            <img src="Picture4.png" alt="Celanese">
+            <img src="Picture5.png" alt="Green Giant">
+            <img src="Picture1.png" alt="Unilever">
+            <img src="Picture3.png" alt="Nestlé">
+            <img src="Picture7.png" alt="Dr Pepper">
+            <img src="Picture2.png" alt="Walmart">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTIMONIALS ================= -->
+    <section id="testimonials" class="testi">
+      <div class="container">
+        <h2 class="testi-title">WHAT OUR CLIENTS SAY</h2>
+
+        <div class="swiper testi-swiper">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide">
+              <article class="testi-card">
+                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                <p class="testi-quote">Highly professional and reliable. Definitely recommend!</p>
+                <div class="testi-author">— Fatima from Riyadh</div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="testi-card">
+                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                <p class="testi-quote">Affordable pricing and top-notch results. Thank you!</p>
+                <div class="testi-author">— Yousef from Riyadh</div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="testi-card">
+                <div class="testi-stars" aria-label="5 stars">★★★★★</div>
+                <p class="testi-quote">Fast, courteous service and excellent workmanship.</p>
+                <div class="testi-author">— Ali from Jeddah</div>
+              </article>
+            </div>
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer id="footer" class="container s-footer">
+      <div class="row s-footer__main">
+        <div class="column xl-3 lg-12 footer-block s-footer__main-start">
+          <div class="s-footer__logo">
+            <a class="logo" href="index.html" aria-label="Homepage">
+              <img src="SPIDERNET LOGO(1).png" alt="SPIDERNET">
+            </a>
+          </div>
+
+          <ul class="s-footer__social social-list">
+            <li><a href="#0" aria-label="Facebook">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4C3.45 3 3 3.45 3 4v16c0 .55.45 1 1 1h8.62v-6.96H10.3v-2.73h2.32v-2c0-2.33 1.42-3.6 3.5-3.6.7 0 1.4.04 2.1.11v2.42h-1.44c-1.13 0-1.35.54-1.35 1.33v1.74h2.7l-.35 2.73h-2.35V21H20c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1z"/></svg>
+            </a></li>
+            <li><a href="#0" aria-label="Telegram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+            </a></li>
+            <li><a href="#0" aria-label="Instagram">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7.38a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24Z"/><circle cx="16.8" cy="7.2" r="1.08"/></svg>
+            </a></li>
+          </ul>
+        </div>
+
+        <div class="column xl-9 lg-12 s-footer__main-end grid-cols grid-cols--wrap">
+          <div class="grid-cols__column footer-block">
+            <h6>Location</h6>
+            <p>2663 Tradeport Dr #800<br>Orlando, FL 32824</p>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Contacts</h6>
+            <ul class="link-list">
+              <li><a href="mailto:support@spidernetcontrol.com">support@spidernetcontrol.com</a></li>
+              <li><a href="tel:2663">2663</a></li>
+            </ul>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Opening Hours</h6>
+            <ul class="opening-hours">
+              <li><span class="opening-hours__days">Weekdays</span> <span class="opening-hours__time">10:00am - 9:00pm</span></li>
+              <li><span class="opening-hours__days">Weekends</span> <span class="opening-hours__time">9:00am - 10:00pm</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back to top — now placed at the bottom (not floating) -->
+     <!-- Back to Top (floating) -->
+<a href="#top" class="backtop" aria-label="Back to top">
+  <span class="backtop__label">BACK TO TOP</span>
+  <span class="backtop__btn" aria-hidden="true">
+    <!-- up-arrow icon -->
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</a>
+
+      <div class="row s-footer__bottom">
+        <div class="column xl-6 lg-12">
+          <p class="ss-copyright"><span>© Spidernet 2025</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= Scripts ================= -->
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Reveal-on-scroll + counters -->
+  <script>
+    (function () {
+      const reveals=document.querySelectorAll('.reveal');
+      const counters=document.querySelectorAll('.counter');
+
+      const revealIO=new IntersectionObserver((entries,obs)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }});
+      },{threshold:.18});
+      reveals.forEach(el=>revealIO.observe(el));
+
+      function animateCounter(el,duration=1200){
+        const target=parseFloat(el.dataset.target||'0');
+        const suffix=el.dataset.suffix||'';
+        const start=0; const t0=performance.now();
+        function step(t){
+          const p=Math.min(1,(t-t0)/duration);
+          const val=Math.floor(start+(target-start)*(1-Math.pow(1-p,3)));
+          el.textContent=val.toLocaleString()+suffix;
+          if(p<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      if(counters.length){
+        const io=new IntersectionObserver(es=>{
+          es.forEach(e=>{ if(e.isIntersecting){ counters.forEach(c=>animateCounter(c)); io.disconnect(); }});
+        },{threshold:.3});
+        io.observe(counters[0]);
+      }
+    })();
+  </script>
+
+  <!-- Navbar underline slider -->
+  <script>
+    (function(){
+      const bar=document.querySelector('.nav2-links'); if(!bar) return;
+      const links=[...bar.querySelectorAll('.nav2-link')];
+      const underline=bar.querySelector('.nav2-underline');
+
+      function moveUnderline(target){
+        const r=target.getBoundingClientRect();
+        const pr=bar.getBoundingClientRect();
+        underline.style.width=r.width+'px';
+        underline.style.transform=`translateX(${r.left-pr.left}px)`;
+      }
+      const current=bar.querySelector('.nav2-link.is-active')||links[0];
+      requestAnimationFrame(()=>moveUnderline(current));
+
+      links.forEach(btn=>{
+        btn.addEventListener('click',()=>{
+          links.forEach(b=>b.classList.remove('is-active'));
+          btn.classList.add('is-active'); moveUnderline(btn);
+          const href=btn.dataset.href||'#';
+          if(href.startsWith('#')){
+            const el=document.querySelector(href);
+            if(el) window.scrollTo({top:el.offsetTop-80,behavior:'smooth'});
+          }else{ window.location.href=href; }
+        });
+      });
+      window.addEventListener('resize',()=>moveUnderline(bar.querySelector('.nav2-link.is-active')||links[0]));
+    })();
+  </script>
+
+  <!-- Testimonials slider (requires Swiper in vendor.js) -->
+  <script>
+    (function(){
+      if(window.Swiper){
+        new Swiper('.testi-swiper',{
+          loop:true,
+          speed:850,
+          autoplay:{ delay:3200, disableOnInteraction:false },
+          slidesPerView:1,
+          centeredSlides:true,
+          grabCursor:true,
+          pagination:{ el:'.testi .swiper-pagination', clickable:true },
+          on:{
+            init(){ this.wrapperEl.style.transitionTimingFunction='cubic-bezier(.22,.7,.12,1)'; },
+            setTransition(sw){ sw.wrapperEl.style.transitionTimingFunction='cubic-bezier(.22,.7,.12,1)'; }
+          }
+        });
+      }
+    })();
+  </script>
+  <script>
+  (function(){
+    const btn = document.querySelector('.backtop');
+    if(!btn) return;
+
+    // show/hide after some scroll
+    const toggle = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', toggle, { passive:true });
+    toggle();
+
+    // smooth scroll to top
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      // respect reduced motion if preferred
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top:0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  })();
+</script>
+
+</body>
+</html>

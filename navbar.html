@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Floating Bubble Navbar</title>
+<style>
+  :root{
+    --brand: #000040;         /* deep blue */
+    --brand-2:#1c39ff;        /* accent blue */
+    --ink:   #0b1220;         /* near-black text */
+    --paper: #ffffff;         /* white */
+    --muted: #6b7280;
+  }
+
+  /* demo backdrop (remove if you want) */
+  body{
+    margin:0;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    background: radial-gradient(1200px 600px at 50% -10%, #eef2ff 0%, #e9ecff 30%, #f6f8ff 60%, #ffffff 100%);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    color:var(--ink);
+  }
+
+  /* NAV WRAPPER */
+  .nav-wrap{
+    position:relative;
+    width:min(92vw, 720px);
+    padding:22px clamp(12px, 2vw, 18px);
+    border-radius:26px;
+    background:var(--paper);
+    box-shadow:
+      0 20px 45px rgba(0,0,64,.12),
+      0 6px 12px rgba(0,0,64,.10),
+      inset 0 0 0 1px rgba(0,0,64,.10);
+  }
+
+  /* the “pill” track */
+  .tabs{
+    position:relative;
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:16px 18px;
+    background:#f7f8ff;
+    border:1px solid rgba(0,0,64,.12);
+    border-radius:22px;
+  }
+
+  .tab{
+    --w: 120px;
+    min-width:var(--w);
+    max-width:200px;
+    flex:1 1 0;
+    display:grid;
+    grid-template-columns:auto;
+    justify-items:center;
+    align-items:center;
+    gap:6px;
+    padding:10px 6px 12px;
+    border-radius:14px;
+    color:var(--muted);
+    text-decoration:none;
+    position:relative;
+    z-index:1;
+    transition: color .25s ease;
+  }
+  .tab:hover{ color:#2a2f4a; }
+
+  .tab svg{
+    width:22px; height:22px;
+    display:block;
+    fill:#6b7399;
+    transition:transform .25s ease, fill .25s ease;
+  }
+
+  .tab span{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+
+  /* ACTIVE styles (when bubble is under this tab) */
+  .tab.active{ color:var(--brand); }
+  .tab.active svg{
+    fill:var(--brand);
+    transform:translateY(-1px);
+  }
+
+  /* FLOATING BUBBLE */
+  .bubble{
+    --size: 46px;
+    position:absolute;
+    top:-23px;                /* half overlaps the track */
+    left:0;
+    width:var(--size);
+    height:var(--size);
+    border-radius:999px;
+    background: radial-gradient(140% 140% at 30% 30%, var(--brand-2) 0%, var(--brand) 60%);
+    box-shadow:
+      0 14px 26px rgba(0,0,64,.25),
+      0 4px 10px rgba(0,0,64,.18);
+    display:grid;
+    place-items:center;
+    color:#fff;
+    z-index:2;
+    transform:translateX(0);
+    transition: transform .45s cubic-bezier(.2,.8,.2,1.02);
+  }
+
+  /* “notch” illusion under the bubble (soft concave ripple) */
+  .bubble::after{
+    content:"";
+    position:absolute;
+    inset:auto 0 -18px 0;
+    margin:auto;
+    width:66px; height:26px;
+    border-radius:50%;
+    filter:blur(10px);
+    background: rgba(0,0,64,.12);
+    z-index:-1;
+  }
+
+  /* label under track to show which page is active (optional) */
+  .active-label{
+    text-align:center;
+    margin-top:16px;
+    font-size:14px;
+    font-weight:700;
+    color:var(--brand);
+  }
+
+  /* small screens */
+  @media (max-width:520px){
+    .tab{ --w: 90px; }
+    .bubble{ --size: 42px; top:-21px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="nav-wrap" role="navigation" aria-label="Primary">
+    <div class="tabs" id="tabs">
+      <!-- floating bubble (moves via JS) -->
+      <div class="bubble" id="bubble" aria-hidden="true">
+        <!-- white home icon on bubble (changes with active tab via JS if you want) -->
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+          <path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+        </svg>
+      </div>
+
+      <!-- TABS -->
+      <a class="tab active" data-tab="home" href="#home">
+        <svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg>
+        <span>Home</span>
+      </a>
+
+      <a class="tab" data-tab="products" href="product.html">
+        <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/></svg>
+        <span>Products</span>
+      </a>
+
+      <a class="tab" data-tab="contact" href="contactus.html">
+        <svg viewBox="0 0 24 24"><path d="M21 8a8.96 8.96 0 0 1-2.6.74A4.48 4.48 0 0 0 20.5 6a8.93 8.93 0 0 1-2.83 1.08A4.48 4.48 0 0 0 12 11.5c0 .35.04.69.11 1.02A12.74 12.74 0 0 1 3 6.15a4.48 4.48 0 0 0 1.39 6A4.46 4.46 0 0 1 3 11v.05A4.49 4.49 0 0 0 6.5 15a4.54 4.54 0 0 1-2.02.08A4.49 4.49 0 0 0 8.5 18c-2.66 1.86-6.07 2.36-9 1.86A12.72 12.72 0 0 0 7 21c8.28 0 12.81-6.86 12.81-12.81 0-.2-.01-.39-.02-.59A9.13 9.13 0 0 0 21 8z"/></svg>
+        <span>Contact</span>
+      </a>
+    </div>
+
+    <div class="active-label" id="label">Home</div>
+  </nav>
+
+<script>
+  // Floating bubble logic
+  const tabs   = document.querySelectorAll('.tab');
+  const bubble = document.getElementById('bubble');
+  const label  = document.getElementById('label');
+
+  // center bubble under a tab
+  function moveBubbleTo(el){
+    const parentRect = el.parentElement.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    const centerX = rect.left - parentRect.left + rect.width/2;
+    // offset so bubble centers on the tab
+    bubble.style.transform = `translateX(${centerX - bubble.offsetWidth/2}px)`;
+  }
+
+  // change active state and label
+  function setActive(el){
+    tabs.forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    label.textContent = el.textContent.trim();
+
+    // (optional) swap bubble icon per tab
+    const icons = {
+      home:     '<path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>',
+      products: '<path d="M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z"/>',
+      contact:  '<path d="M21 8a8.96 8.96 0 0 1-2.6.74A4.48 4.48 0 0 0 20.5 6a8.93 8.93 0 0 1-2.83 1.08A4.48 4.48 0 0 0 12 11.5c0 .35.04.69.11 1.02A12.74 12.74 0 0 1 3 6.15a4.48 4.48 0 0 0 1.39 6A4.46 4.46 0 0 1 3 11v.05A4.49 4.49 0 0 0 6.5 15a4.54 4.54 0 0 1-2.02.08A4.49 4.49 0 0 0 8.5 18c-2.66 1.86-6.07 2.36-9 1.86A12.72 12.72 0 0 0 7 21c8.28 0 12.81-6.86 12.81-12.81 0-.2-.01-.39-.02-.59A9.13 9.13 0 0 0 21 8z"/>' 
+    };
+    const key = el.dataset.tab;
+    bubble.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">${icons[key]}</svg>`;
+    moveBubbleTo(el);
+  }
+
+  // init position once fonts/layout settled
+  window.addEventListener('load', () => {
+    const current = document.querySelector('.tab.active');
+    moveBubbleTo(current);
+  });
+  window.addEventListener('resize', () => {
+    const current = document.querySelector('.tab.active');
+    moveBubbleTo(current);
+  });
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      // prevent jump if you don’t have pages yet
+      // e.preventDefault();
+      setActive(tab);
+    });
+  });
+</script>
+</body>
+</html>

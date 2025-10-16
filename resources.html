@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spidernet — Resources</title>
+
+  <script>document.documentElement.classList.replace('no-js','js');</script>
+
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="Spidernet Logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="Spidernet Logo.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <style>
+    :root{
+      --c1-400:#1a1a66; --c1-500:#000040;
+      --neutral-50:#efefef; --neutral-200:#c0c3c2; --neutral-850:#1c1e1d; --neutral-900:#131414; --neutral-950:#090a0a;
+      --bg:var(--neutral-950); --text:#d6d9de; --head:#fff; --border:var(--neutral-850);
+      --brand-grad:linear-gradient(90deg,#000040,#1a1a66);
+      --chip:#111315; --ring:rgba(0,140,255,.35);
+    }
+    html,body{background:var(--bg); color:var(--text); scroll-behavior:smooth; overflow-x:hidden}
+
+    /* ===== PRELOADER ===== */
+    #preloader{ position:fixed; inset:0; background:var(--bg); display:grid; place-items:center; z-index:9999; transition:opacity .35s ease }
+    body.loaded #preloader{ opacity:0; pointer-events:none }
+    .prelogo{ display:grid; justify-items:center; gap:10px }
+    .prelogo__img{ width:116px; height:auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.35)) }
+    .prelogo__dots{ display:flex; gap:8px }
+    .prelogo__dots span{ width:8px; height:8px; border-radius:999px; background:#fff; opacity:.35; animation: blink 1.2s infinite ease-in-out }
+    .prelogo__dots span:nth-child(2){ animation-delay:.15s }
+    .prelogo__dots span:nth-child(3){ animation-delay:.30s }
+    @keyframes blink{ 0%,80%,100%{opacity:.25;transform:translateY(0)} 40%{opacity:1;transform:translateY(-2px)} }
+
+    /* ===== NAVBAR (aligned logo) ===== */
+    .nav2{ --barH:64px; position:sticky; top:0; z-index:998; background:var(--bg);
+      border-bottom:1px solid rgba(255,255,255,.06); backdrop-filter:saturate(140%) blur(4px); }
+    .nav2-wrap{max-width:1200px;margin:0 auto;padding:12px 16px;min-height:var(--barH);
+      display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;}
+    .nav2-logo,.nav2-logo a{display:flex;align-items:center;height:var(--barH);line-height:0}
+    .nav2-logo img{height:28px;width:auto;display:block}
+    .nav2-links{position:relative;display:inline-grid;grid-auto-flow:column;gap:6px;margin:0 auto}
+    .nav2-link{display:flex;align-items:center;gap:10px;padding:9px 14px;background:transparent;border:0;
+      color:#cbd5e1;font-weight:700;font-size:14px;border-radius:10px}
+    .nav2-link:hover,.nav2-link.is-active{color:#fff}
+    .nav2-underline{position:absolute;left:0;bottom:-6px;height:3px;width:0;background:var(--brand-grad);
+      border-radius:999px;box-shadow:0 6px 18px rgba(0,32,255,.25);transform:translateX(0);
+      transition:transform .35s cubic-bezier(.22,.8,.2,1), width .35s ease}
+    @media (max-width:640px){ .nav2-wrap{grid-template-columns:1fr} .nav2-link span{display:none} .nav2-link{padding:10px} }
+
+    /* ===== HERO (clean: no 03.) ===== */
+    .hero{padding:18px 16px 6px}
+    .hero__inner{max-width:1200px;margin:0 auto}
+    .title{margin:4px 0 6px;color:#fff;font-weight:800;font-size:clamp(30px,6vw,56px);line-height:1.08}
+    .subtitle{margin:0 0 12px;max-width:900px;opacity:.9;font-size:clamp(14px,2.8vw,16px)}
+
+    /* ===== FILTERS ===== */
+    .filters{position:sticky; top:64px; z-index:5; background:linear-gradient(180deg,rgba(9,10,10,.96),rgba(9,10,10,.92));
+      border-top:1px solid rgba(255,255,255,.06); border-bottom:1px solid rgba(255,255,255,.06);}
+    .filters__inner{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .chip{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid rgba(255,255,255,.08);
+      color:#dfe4ea;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:800;font-size:13px}
+    .chip.is-active{background:var(--brand-grad);border-color:transparent}
+    .chip input{display:none}
+    .search{position:relative;flex:1 1 220px;min-width:180px;max-width:320px;margin-left:auto}
+    .search input{width:100%;background:#0f1012;border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#fff;
+      padding:9px 12px 9px 36px;outline:none}
+    .search svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:.6}
+
+    /* ===== GRID & CARDS ===== */
+    .resources{padding:18px 16px 96px}
+    .resources__inner{max-width:1200px;margin:0 auto}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{background:#0f1012;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden}
+    .card__top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .badge{background:#1f2937;color:#fff;font-weight:900;padding:6px 10px;border-radius:999px;font-size:12px;display:inline-block}
+    .size{font-size:12px;opacity:.8}
+    .card__body{padding:14px}
+    .card h3{margin:6px 0 6px;color:#fff;font-size:clamp(18px,2.8vw,22px)}
+    .card p{margin:0;opacity:.9}
+    .card__actions{padding:12px 14px 16px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{display:inline-block;font-weight:800;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+      color:#fff;padding:10px 14px;text-decoration:none}
+    .btn.primary{background:var(--brand-grad);border-color:transparent}
+    .btn:hover{filter:saturate(1.08)}
+    @media (min-width:760px){
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (min-width:1100px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+    }
+    /* Mobile: buttons full-width grid */
+    @media (max-width:560px){
+      .card__actions{display:grid;grid-template-columns:repeat(3,1fr)}
+      .btn{text-align:center;padding:10px 8px}
+    }
+
+    /* ===== FOOTER ===== */
+    .s-footer__main{margin-top:36px;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
+    .s-footer .footer-block h6{
+      background:var(--brand-grad); -webkit-background-clip:text; background-clip:text;
+      -webkit-text-fill-color:transparent; color:transparent; letter-spacing:.14em; font-weight:900; font-size:clamp(20px,2.2vw,26px)
+    }
+    .ss-copyright{color:#a6a9b0}
+
+    /* ===== Reveal ===== */
+    .reveal{opacity:0; transform:translateY(16px) scale(.98); filter:blur(2px);
+      transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease}
+    .reveal.in{opacity:1; transform:none; filter:none}
+    .reveal{transition-delay:var(--d,0ms)}
+
+    /* ===== PDF Quick View Modal ===== */
+    .modal{position:fixed; inset:0; display:none; place-items:center; z-index:10000}
+    .modal.is-open{display:grid}
+    .modal__backdrop{position:absolute; inset:0; background:rgba(0,0,0,.6); backdrop-filter:saturate(120%) blur(2px)}
+    .modal__panel{position:relative; width:min(980px,94vw); height:min(86vh,1000px); background:#0f1012;
+      border:1px solid rgba(255,255,255,.12); border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .modal__head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal__title{margin:0;color:#fff;font-weight:800}
+    .modal__close{border:0;background:transparent;color:#cbd5e1;padding:6px;border-radius:8px;cursor:pointer}
+    .modal__close:hover{background:rgba(255,255,255,.08);color:#fff}
+    .modal__body{height:calc(100% - 50px)}
+    .modal__body iframe{width:100%;height:100%;border:0;background:#0b0c0f}
+
+ /* Floating 'Back to Top' */
+.backtop{
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  z-index: 9999;
+
+  /* show/hide animation */
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+/* visible when scrolled */
+.backtop.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backtop__label{
+  writing-mode: vertical-rl;     /* vertical text */
+  transform: rotate(180deg);     /* reading from bottom to top */
+  font-size: 12px;
+  letter-spacing: .38em;
+  color: #cfd6e3;                /* soft white/grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  opacity: .85;
+}
+
+.backtop__btn{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.06); /* faint fill like your screenshot */
+  display: grid;
+  place-items: center;
+  color: #fff;                   /* arrow color via currentColor */
+  box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  transition: transform .25s ease, box-shadow .25s ease,
+              background .25s ease, border-color .25s ease;
+}
+
+.backtop__btn:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.12);
+  border-color: #ffffff;
+}
+
+/* optional: hide on very small screens */
+@media (max-width: 420px){
+  .backtop{ right: 14px; bottom: 18px; }
+  .backtop__btn{ width: 52px; height: 52px; }
+}
+
+  </style>
+</head>
+
+<body id="top">
+  <!-- PRELOADER -->
+  <div id="preloader" aria-label="Loading">
+    <div class="prelogo">
+      <img class="prelogo__img" src="SPIDERNET LOGO(1).png" alt="Spidernet" />
+      <div class="prelogo__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <div id="page" class="s-pagewrap ss-home">
+    <!-- ===== NAVBAR ===== -->
+    <nav class="nav2" aria-label="Primary">
+      <div class="nav2-wrap">
+        <a class="nav2-logo" href="index.html"><img src="SPIDERNET LOGO(1).png" alt="SPIDERNET"></a>
+        <div class="nav2-links" role="tablist">
+          <a class="nav2-link" href="index.html#top" role="tab"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg><span>Home</span></a>
+          <a class="nav2-link" href="product.html" role="tab"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>Products</span></a>
+          <a class="nav2-link is-active" href="resources.html" role="tab" aria-selected="true"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18v2H3zM3 11h12v2H3zM3 17h18v2H3z"/></svg><span>Resources</span></a>
+          <a class="nav2-link" href="contactus.html" role="tab"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm-8 8a8 8 0 0 1 16 0Z"/></svg><span>Contact Us</span></a>
+          <span class="nav2-underline" aria-hidden="true"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero__inner">
+        <h1 class="title">Resources</h1>
+        <p class="subtitle">Product brochures, spec sheets, installation guides, certifications &amp; more.</p>
+      </div>
+    </header>
+
+    <!-- ===== FILTERS ===== -->
+    <div class="filters">
+      <div class="filters__inner">
+        <label class="chip is-active"><input type="radio" name="cat" value="all" checked>All</label>
+        <label class="chip"><input type="radio" name="cat" value="uv">UV Traps</label>
+        <label class="chip"><input type="radio" name="cat" value="rodent">Rodent/Crawling</label>
+        <label class="chip"><input type="radio" name="cat" value="agri">Agriculture</label>
+        <label class="chip"><input type="radio" name="cat" value="cert">Certifications</label>
+        <label class="chip"><input type="radio" name="cat" value="guide">Guides</label>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Search resources…">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="m21.53 20.47-4.51-4.51a8 8 0 1 0-1.06 1.06l4.51 4.51a.75.75 0 1 0 1.06-1.06ZM5.5 10a4.5 4.5 0 1 1 9 0a4.5 4.5 0 0 1-9 0Z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== GRID ===== -->
+    <section class="resources">
+      <div class="resources__inner">
+        <div class="grid" id="resourceGrid">
+          <!-- Card 1 -->
+          <article class="card reveal" data-cat="uv brochure" data-title="UV Wall Trap — Brochure" style="--d:0ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">1.2&nbsp;MB</span>
+            </div>
+            <div class="card__body">
+                 <h3>Rodent Station — Spec Sheet</h3>
+              <p>Tamper-resistance, materials, dimensions, mounting.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/uv-wall-brochure.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/uv-wall-brochure.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="UV Wall Trap — Brochure" data-src="docs/uv-wall-brochure.pdf">Quick view</a>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card reveal" data-cat="uv spec guide" data-title="UV IP65 — Spec Sheet" style="--d:80ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">940&nbsp;KB</span>
+            </div>
+            <div class="card__body">
+              <h3>Rodent Station — Spec Sheet</h3>
+              <p>Tamper-resistance, materials, dimensions, mounting.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/uv-ip65-spec.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/uv-ip65-spec.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="UV IP65 — Spec Sheet" data-src="docs/uv-ip65-spec.pdf">Quick view</a>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card reveal" data-cat="rodent brochure" data-title="Rodent Station — Spec Sheet" style="--d:160ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">0.9&nbsp;MB</span>
+            </div>
+            <div class="card__body">
+              <h3>Rodent Station — Spec Sheet</h3>
+              <p>Tamper-resistance, materials, dimensions, mounting.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/rodent-station-spec.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/rodent-station-spec.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="Rodent Station — Spec Sheet" data-src="docs/rodent-station-spec.pdf">Quick view</a>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card reveal" data-cat="cert" data-title="Food Facility — Compliance Statement" style="--d:240ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">0.5&nbsp;MB</span>
+            </div>
+            <div class="card__body">
+              <h3>Delta Trap — Assembly Guide</h3>
+              <p>Step-by-step with photos; liner change.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/food-lamp-compliance.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/food-lamp-compliance.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="Food Facility — Compliance Statement" data-src="docs/food-lamp-compliance.pdf">Quick view</a>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card reveal" data-cat="agri guide" data-title="Delta Trap — Assembly Guide" style="--d:320ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">0.7&nbsp;MB</span>
+            </div>
+            <div class="card__body">
+              <h3>Delta Trap — Assembly Guide</h3>
+              <p>Step-by-step with photos; liner change.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/delta-trap-assembly.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/delta-trap-assembly.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="Delta Trap — Assembly Guide" data-src="docs/delta-trap-assembly.pdf">Quick view</a>
+            </div>
+          </article>
+          <!-- Card 5 -->
+          <article class="card reveal" data-cat="agri guide" data-title="Delta Trap — Assembly Guide" style="--d:320ms">
+            <div class="card__top">
+              <span class="badge">PDF</span>
+              <span class="size">0.7&nbsp;MB</span>
+            </div>
+            <div class="card__body">
+              <h3>Delta Trap — Assembly Guide</h3>
+              <p>Step-by-step with photos; liner change.</p>
+            </div>
+            <div class="card__actions">
+              <a class="btn primary" href="docs/delta-trap-assembly.pdf" target="_blank">View</a>
+              <a class="btn" href="docs/delta-trap-assembly.pdf" download>Download</a>
+              <a class="btn js-quick" href="#" data-title="Delta Trap — Assembly Guide" data-src="docs/delta-trap-assembly.pdf">Quick view</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="footer" class="container s-footer">
+      <div class="row s-footer__main">
+        <div class="column xl-3 lg-12 footer-block s-footer__main-start">
+          <div class="s-footer__logo"><a class="logo" href="index.html"><img src="SPIDERNET LOGO(1).png" alt="Homepage"></a></div>
+          <ul class="s-footer__social social-list">
+            <li><a href="#0" aria-label="Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3H4C3.45 3 3 3.45 3 4v16c0 .55.45 1 1 1h8.62v-6.96H10.3v-2.73h2.32v-2c0-2.33 1.42-3.6 3.5-3.6.7 0 1.4.04 2.1.11v2.42h-1.44c-1.13 0-1.35.54-1.35 1.33v1.74h2.7l-.35 2.73h-2.35V21H20c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1z"/></svg></a></li>
+            <li><a href="#0" aria-label="Telegram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701-.314 4.692c.46 0 .663-.211 .921-.46l2.211-2.15 4.599 3.397c.848 .467 1.457 .227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg></a></li>
+            <li><a href="#0" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7.38a4.62 4.62 0 1 0 0 9.24 4.62 4.62 0 0 0 0-9.24Zm0 7.62a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><circle cx="16.8" cy="7.2" r="1.08"/><path d="M20.53 6.11a4.67 4.67 0 0 0-2.63-2.63c-.7-.26-1.44-.4-2.19-.42C14.79 3 14.48 3 12 3s-2.79 0-3.71 .06c-.75 .02-1.49 .16-2.18 .42a4.67 4.67 0 0 0-2.63 2.63c-.26 .7-.4 1.44-.42 2.19Z"/></svg></a></li>
+          </ul>
+        </div>
+
+        <div class="column xl-9 lg-12 s-footer__main-end grid-cols grid-cols--wrap">
+          <div class="grid-cols__column footer-block">
+            <h6>Location</h6>
+            <p>2663 Tradeport Dr #800<br>Orlando, FL 32824</p>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Contacts</h6>
+            <ul class="link-list">
+              <li><a href="mailto:support@spidernetcontrol.com">support@spidernetcontrol.com</a></li>
+              <li><a href="tel:2663">2663</a></li>
+            </ul>
+          </div>
+          <div class="grid-cols__column footer-block">
+            <h6>Opening Hours</h6>
+            <ul class="opening-hours">
+              <li><span class="opening-hours__days">Weekdays</span> <span class="opening-hours__time">10:00am - 9:00pm</span></li>
+              <li><span class="opening-hours__days">Weekends</span> <span class="opening-hours__time">9:00am - 10:00pm</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="row s-footer__bottom">
+        <div class="column xl-6 lg-12">
+          <p class="ss-copyright"><span>© Spidernet 2025</span></p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Back to Top (floating) -->
+<a href="#top" class="backtop" aria-label="Back to top">
+  <span class="backtop__label">BACK TO TOP</span>
+  <span class="backtop__btn" aria-hidden="true">
+    <!-- up-arrow icon -->
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+</a>
+
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal" id="pdfModal" aria-hidden="true" aria-modal="true" role="dialog">
+    <div class="modal__backdrop" data-dismiss></div>
+    <div class="modal__panel" role="document">
+      <div class="modal__head">
+        <h3 class="modal__title" id="pdfTitle">Quick view</h3>
+        <button class="modal__close" type="button" aria-label="Close" data-dismiss>✕</button>
+      </div>
+      <div class="modal__body"><iframe id="pdfFrame" src=""></iframe></div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/plugins.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      document.body.classList.add('loaded');
+      setTimeout(() => {
+        const p = document.getElementById('preloader');
+        if(p && p.parentNode) p.parentNode.removeChild(p);
+      }, 350);
+    });
+
+    // Navbar underline + active
+    (() => {
+      const bar = document.querySelector('.nav2-links'); if (!bar) return;
+      const links = [...bar.querySelectorAll('.nav2-link')];
+      const underline = bar.querySelector('.nav2-underline');
+      function moveTo(el){ if(!el) return; const r=el.getBoundingClientRect(), pr=bar.getBoundingClientRect();
+        underline.style.width=r.width+'px'; underline.style.transform=`translateX(${r.left-pr.left}px)`; }
+      function setActive(){
+        let active = links.find(a => a.pathname && location.pathname.endsWith(a.pathname)) || links[0];
+        links.forEach(a => a.classList.toggle('is-active', a === active));
+        requestAnimationFrame(()=>moveTo(active));
+      }
+      links.forEach(a => a.addEventListener('click', ()=>{ links.forEach(x=>x.classList.remove('is-active')); a.classList.add('is-active'); moveTo(a); }));
+      window.addEventListener('resize', ()=>moveTo(bar.querySelector('.is-active')));
+      setActive();
+    })();
+
+    // Reveal on scroll
+    (() => {
+      const io = new IntersectionObserver((es)=> es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),
+        { rootMargin:'0px 0px -10% 0px', threshold:.1 });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    })();
+
+    // Filters + search
+    (() => {
+      const chips = document.querySelectorAll('.chip');
+      const cards = [...document.querySelectorAll('.card')];
+      const search = document.getElementById('searchInput');
+      let cat = 'all', q = '';
+
+      function apply(){
+        const qq = q.trim().toLowerCase();
+        cards.forEach(c => {
+          const inCat = (cat==='all') || (c.dataset.cat||'').toLowerCase().includes(cat);
+          const inSearch = !qq || (c.dataset.title||'').toLowerCase().includes(qq);
+          c.style.display = (inCat && inSearch) ? '' : 'none';
+        });
+      }
+      chips.forEach(ch => ch.addEventListener('click', () => {
+        chips.forEach(x=>x.classList.remove('is-active'));
+        ch.classList.add('is-active');
+        cat = ch.querySelector('input').value;
+        apply();
+      }));
+      search.addEventListener('input', e => { q = e.target.value; apply(); });
+    })();
+
+    // Quick view modal
+    (() => {
+      const modal = document.getElementById('pdfModal');
+      const titleEl = document.getElementById('pdfTitle');
+      const frame = document.getElementById('pdfFrame');
+
+      function openModal(title, src){
+        titleEl.textContent = title || 'Quick view';
+        frame.src = src || '';
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden','false');
+        document.addEventListener('keydown', escClose);
+      }
+      function closeModal(){
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden','true');
+        frame.src = '';
+        document.removeEventListener('keydown', escClose);
+      }
+      function escClose(e){ if(e.key==='Escape') closeModal(); }
+      modal.querySelectorAll('[data-dismiss]').forEach(el => el.addEventListener('click', closeModal));
+      document.querySelectorAll('.js-quick').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          openModal(btn.dataset.title, btn.dataset.src);
+        });
+      });
+    })();
+
+   
+  (function(){
+    const btn = document.querySelector('.backtop');
+    if(!btn) return;
+
+    // show/hide after some scroll
+    const toggle = () => {
+      btn.classList.toggle('is-visible', window.scrollY > 300);
+    };
+    window.addEventListener('scroll', toggle, { passive:true });
+    toggle();
+
+    // smooth scroll to top
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      // respect reduced motion if preferred
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top:0, behavior: smooth ? 'smooth' : 'auto' });
+    });
+  })();
+</script>
+
+  </script>
+</body>
+</html>
